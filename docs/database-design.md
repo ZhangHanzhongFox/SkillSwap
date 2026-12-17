@@ -217,3 +217,46 @@ Proposed initial scoring (not a confirmed requirement): Score = 0.60 x skill com
 6. Review query performance and revise indexes only as needed.
 
 This document is a planning artifact. No migrations, live database, API or application code have been created by this document. The owner has confirmed the six database design rules; matching weights and implementation details will be validated during development.
+
+
+## 10. Learning Request State Diagram
+
+This visual summarizes the confirmed lifecycle in Section 5 without introducing additional states or actions.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Pending: Request created
+    Pending --> Accepted: Recipient accepts
+    Pending --> Declined: Recipient declines
+    Pending --> Cancelled: Requester cancels
+    Accepted --> Accepted: First participant confirms
+    Accepted --> Completed: Other participant confirms
+    Accepted --> Cancelled: Either participant cancels before completion
+    Declined --> [*]
+    Cancelled --> [*]
+    Completed --> [*]
+```
+
+### Completion Invariants
+
+| Status | Requester confirmed | Recipient confirmed | completed_at |
+| --- | --- | --- | --- |
+| pending | false | false | NULL |
+| declined | false | false | NULL |
+| accepted | false or true | false or true (not both true) | NULL |
+| cancelled | false or true | false or true (not both true) | NULL |
+| completed | true | true | Timestamp |
+
+The accepted and cancelled states permit zero or one confirmation, never two. Confirmations are irreversible and only the relevant participant may set their flag while accepted.
+
+### Proficiency Level Reference
+
+| Value | Level | Meaning |
+| --- | --- | --- |
+| 1 | Beginner | New to the skill |
+| 2 | Elementary | Understands basic concepts |
+| 3 | Intermediate | Can perform common tasks independently |
+| 4 | Advanced | Can perform complex tasks independently |
+| 5 | Expert | Deep competence and ability to explain advanced concepts |
+
+Levels are self-assessed for offered skills and represent target levels for desired skills.
