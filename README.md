@@ -34,7 +34,7 @@ See [Technology Stack](docs/technology-stack.md) for the rationale and architect
 
 ## Project Status
 
-Currently in the planning and requirement analysis stage. The application has not yet been implemented.
+Product requirements, technology selection, and database design rules have been documented. SQL migrations and application implementation are still pending.
 
 ## Documentation
 
@@ -42,6 +42,7 @@ Currently in the planning and requirement analysis stage. The application has no
 - [User Stories](docs/user-stories.md)
 - [Requirements](docs/requirements.md)
 - [Technology Stack](docs/technology-stack.md)
+- [Database Design](docs/database-design.md)
 
 ## Author
 
